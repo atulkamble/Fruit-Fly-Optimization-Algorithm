@@ -1,0 +1,28 @@
+name: Legacy CEC2013 validation
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'validate_legacy_cec13.m'
+      - 'FFOA_sub.m'
+      - 'cec13_func.cpp'
+      - 'input_data.zip'
+      - '.github/workflows/legacy-cec13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: validate_legacy_cec13
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-validation-results
+          path: legacy_validation.csv
