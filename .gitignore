@@ -1,0 +1,10 @@
+# Experimental outputs
+FFOA_opp_*
+results_*.txt
+*.asv
+*.autosave
+*.m~
+*.mat
+*.mex*
+!cec13_func.mexw64
+.DS_Store
